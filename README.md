@@ -11,6 +11,7 @@ Each file is self-contained and prints a result table with **Completion (CT)**, 
 | [`shortest_job_first.cpp`](shortest_job_first.cpp) | **Shortest Job First** (non-preemptive) | Among arrived processes, run the one with the smallest burst | Lowest average waiting time; risk of *starvation* |
 | [`round_robin.cpp`](round_robin.cpp) | **Round Robin** (preemptive) | Each process gets a fixed time quantum, then goes to the back of the queue | Fair, no starvation, good response time; context-switch overhead |
 | [`priority_scheduling.cpp`](priority_scheduling.cpp) | **Priority Scheduling** (non-preemptive) | Run the highest-priority arrived process (smaller number = higher priority) | Important jobs first; risk of *starvation*, fixed by *aging* |
+| [`shortest_remaining_time_first.cpp`](shortest_remaining_time_first.cpp) | **SRTF** (preemptive SJF) | At every unit, run the process with the smallest *remaining* time | Optimal average waiting time; overhead + starvation |
 
 ## Build & run
 
@@ -70,9 +71,23 @@ Average Waiting Time    = 4.25
 ```
 > P3 has the lowest priority and waits the longest — the classic *starvation* problem, solved in practice with *aging*.
 
+**SRTF** — `AT = {0,2,4,5}`, `BT = {7,4,1,4}` (preemptive)
+```
+Gantt: P1@0 P2@2 P3@4 P2@5 P4@7 P1@11 (end@16)
+
+PID  AT  BT  CT  TAT  WT
+ P1   0   7   16   16   9
+ P2   2   4   7   5   1
+ P3   4   1   5   1   0
+ P4   5   4   11   6   2
+Average Turnaround Time = 7
+Average Waiting Time    = 3
+```
+> SRTF gives the theoretically **minimum average waiting time** — but re-decides at every time unit (overhead) and can starve long jobs.
+
 ## Roadmap
 - [x] FCFS
 - [x] SJF (non-preemptive)
 - [x] Round Robin
 - [x] Priority Scheduling (non-preemptive)
-- [ ] SJF preemptive (SRTF)
+- [x] SJF preemptive (SRTF)

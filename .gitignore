@@ -3,6 +3,7 @@ first_come_first_serve
 shortest_job_first
 round_robin
 priority_scheduling
+shortest_remaining_time_first
 a.out
 *.o
 .DS_Store
