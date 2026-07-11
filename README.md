@@ -10,6 +10,7 @@ Each file is self-contained and prints a result table with **Completion (CT)**, 
 | [`first_come_first_serve.cpp`](first_come_first_serve.cpp) | **First Come First Serve** | Run processes in order of arrival time | Simple; suffers from the *convoy effect* |
 | [`shortest_job_first.cpp`](shortest_job_first.cpp) | **Shortest Job First** (non-preemptive) | Among arrived processes, run the one with the smallest burst | Lowest average waiting time; risk of *starvation* |
 | [`round_robin.cpp`](round_robin.cpp) | **Round Robin** (preemptive) | Each process gets a fixed time quantum, then goes to the back of the queue | Fair, no starvation, good response time; context-switch overhead |
+| [`priority_scheduling.cpp`](priority_scheduling.cpp) | **Priority Scheduling** (non-preemptive) | Run the highest-priority arrived process (smaller number = higher priority) | Important jobs first; risk of *starvation*, fixed by *aging* |
 
 ## Build & run
 
@@ -57,9 +58,21 @@ Average Turnaround Time = 10.5
 Average Waiting Time    = 7
 ```
 
+**Priority Scheduling** — `AT = {0,1,2,3}`, `BT = {5,3,4,2}`, `Priority = {3,1,4,2}` (lower = higher)
+```
+PID  AT  BT  PR  CT  TAT  WT
+ P1   0   5   3   5   5   0
+ P2   1   3   1   8   7   4
+ P3   2   4   4   14   12   8
+ P4   3   2   2   10   7   5
+Average Turnaround Time = 7.75
+Average Waiting Time    = 4.25
+```
+> P3 has the lowest priority and waits the longest — the classic *starvation* problem, solved in practice with *aging*.
+
 ## Roadmap
 - [x] FCFS
 - [x] SJF (non-preemptive)
 - [x] Round Robin
+- [x] Priority Scheduling (non-preemptive)
 - [ ] SJF preemptive (SRTF)
-- [ ] Priority Scheduling
