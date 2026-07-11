@@ -1,0 +1,6 @@
+# build artifacts
+fcfs
+sjf
+a.out
+*.o
+.DS_Store
