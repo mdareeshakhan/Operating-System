@@ -7,14 +7,16 @@ Each file is self-contained and prints a result table with **Completion (CT)**, 
 
 | File | Algorithm | Idea | Note |
 |------|-----------|------|------|
-| [`fcfs.cpp`](fcfs.cpp) | **First Come First Serve** | Run processes in order of arrival time | Simple; suffers from the *convoy effect* |
-| [`sjf.cpp`](sjf.cpp) | **Shortest Job First** (non-preemptive) | Among arrived processes, run the one with the smallest burst | Lowest average waiting time; risk of *starvation* |
+| [`first_come_first_serve.cpp`](first_come_first_serve.cpp) | **First Come First Serve** | Run processes in order of arrival time | Simple; suffers from the *convoy effect* |
+| [`shortest_job_first.cpp`](shortest_job_first.cpp) | **Shortest Job First** (non-preemptive) | Among arrived processes, run the one with the smallest burst | Lowest average waiting time; risk of *starvation* |
+| [`round_robin.cpp`](round_robin.cpp) | **Round Robin** (preemptive) | Each process gets a fixed time quantum, then goes to the back of the queue | Fair, no starvation, good response time; context-switch overhead |
 
 ## Build & run
 
 ```bash
-g++ -std=c++17 fcfs.cpp -o fcfs && ./fcfs
-g++ -std=c++17 sjf.cpp  -o sjf  && ./sjf
+g++ -std=c++17 first_come_first_serve.cpp -o fcfs && ./fcfs
+g++ -std=c++17 shortest_job_first.cpp -o sjf && ./sjf
+g++ -std=c++17 round_robin.cpp -o rr && ./rr
 ```
 
 ## Example & expected output
@@ -42,9 +44,22 @@ Average Waiting Time    = 5
 ```
 > Same-style comparison: on SJF's dataset, FCFS would give an average waiting time of **8** vs SJF's **5** — SJF minimizes average waiting time.
 
+**Round Robin** — `AT = {0,1,2,3}`, `BT = {5,3,4,2}`, **Time Quantum = 2**
+```
+Gantt: P1(0-2) P2(2-4) P3(4-6) P1(6-8) P4(8-10) P2(10-11) P3(11-13) P1(13-14)
+
+PID  AT  BT  CT  TAT  WT
+ P1   0   5   14   14   9
+ P2   1   3   11   10   7
+ P3   2   4   13   11   7
+ P4   3   2   10   7   5
+Average Turnaround Time = 10.5
+Average Waiting Time    = 7
+```
+
 ## Roadmap
 - [x] FCFS
 - [x] SJF (non-preemptive)
+- [x] Round Robin
 - [ ] SJF preemptive (SRTF)
-- [ ] Round Robin
 - [ ] Priority Scheduling

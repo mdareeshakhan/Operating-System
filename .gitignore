@@ -1,6 +1,7 @@
 # build artifacts
-fcfs
-sjf
+first_come_first_serve
+shortest_job_first
+round_robin
 a.out
 *.o
 .DS_Store
